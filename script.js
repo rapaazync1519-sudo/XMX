@@ -124,6 +124,8 @@ const profileAccess = document.querySelector('#profile-access');
 const profileAccessForm = document.querySelector('#profile-access-form');
 const profileVisitorName = document.querySelector('#profile-visitor-name');
 const profileVisitorBirthdate = document.querySelector('#profile-visitor-birthdate');
+const profileWelcome = document.querySelector('#profile-welcome');
+const profileWelcomeName = document.querySelector('#profile-welcome-name');
 const profileStatus = document.querySelector('#profile-status');
 const profileActiveStatus = document.querySelector('#profile-active-status');
 const profileContent = document.querySelector('#profile-content');
@@ -151,6 +153,7 @@ const supabaseConfig = window.PORTFOLIO_SUPABASE;
 let archiveSession = null;
 let secretRoomSession = null;
 let profileSession = null;
+let profileWelcomeTimer = null;
 let photoPreviewUrl = null;
 let selectedPhotoFile = null;
 let archivePhotos = [];
@@ -804,7 +807,8 @@ setupVideoUpload({
   action: 'video_upload',
 });
 
-if (profileAccessForm && profileVisitorName && profileVisitorBirthdate && profileAccess && profileContent && profileLock
+if (profileAccessForm && profileVisitorName && profileVisitorBirthdate && profileAccess
+  && profileWelcome && profileWelcomeName && profileContent && profileLock
   && profileStoryForm && profileStoryTitle && profileStoryBody && profileStoryTheme && profileStoryCount && profileStoryList
   && profileVideoForm && profileVideoInput && profileVideoCaption && profileVideoSelection) {
   profileAccessForm.addEventListener('submit', async (event) => {
@@ -820,9 +824,20 @@ if (profileAccessForm && profileVisitorName && profileVisitorBirthdate && profil
       profileSession = result.session;
       await refreshProfile();
       profileAccess.hidden = true;
-      profileContent.hidden = false;
-      setProfileStatus(`Selamat datang, ${result.visitorName}!`, 'success');
+      profileWelcomeName.textContent = result.visitorName || profileVisitorName.value.trim();
+      profileWelcome.hidden = false;
+      setProfileStatus('Nama terverifikasi.', 'success');
+      profileWelcomeTimer = window.setTimeout(() => {
+        profileWelcomeTimer = null;
+        if (!profileSession) return;
+        profileWelcome.hidden = true;
+        profileContent.hidden = false;
+        setProfileStatus(`Portofolio terbuka untuk ${profileWelcomeName.textContent}.`, 'success');
+        profileContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 3000);
     } catch (error) {
+      window.clearTimeout(profileWelcomeTimer);
+      profileWelcomeTimer = null;
       profileSession = null;
       profileContent.hidden = true;
       profileAccess.hidden = false;
@@ -856,6 +871,8 @@ if (profileAccessForm && profileVisitorName && profileVisitorBirthdate && profil
   });
 
   profileLock.addEventListener('click', () => {
+    window.clearTimeout(profileWelcomeTimer);
+    profileWelcomeTimer = null;
     profileSession = null;
     profileStories = [];
     profileVideos = [];
@@ -865,6 +882,8 @@ if (profileAccessForm && profileVisitorName && profileVisitorBirthdate && profil
     profileVideoForm.reset();
     profileVisitorName.value = '';
     profileVisitorBirthdate.value = '';
+    profileWelcomeName.textContent = '';
+    profileWelcome.hidden = true;
     profileContent.hidden = true;
     profileAccess.hidden = false;
     setProfileStatus('Portofolio terkunci. Masukkan nama untuk membukanya.');
