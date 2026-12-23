@@ -187,6 +187,11 @@
   font-size: 10px;
 }
 
+.admin-device-meta {
+  color: #c8c3dc !important;
+  overflow-wrap: anywhere;
+}
+
 .admin-map-options {
   margin-top: 8px;
 }

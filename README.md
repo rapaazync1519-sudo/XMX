@@ -48,7 +48,7 @@ Buka `index.html` atau gunakan server lokal. Arsip baru aktif setelah skema SQL 
 
 ### Berbagi lokasi secara sukarela
 
-Saat situs dibuka, browser otomatis diminta izin lokasi dan tombol tidak diperlukan untuk memulai permintaan. Browser tetap menampilkan dialog izin bawaan dan pengguna harus menyetujuinya. Pada browser mobile yang mensyaratkan gestur pengguna, permintaan akan dicoba kembali saat ada interaksi pertama. Jika disetujui, koordinat tepat dan akurasi dikirim ke Edge Function dan disimpan privat di tabel `location_shares`; tabel tidak dapat dibaca oleh pengunjung. Data dihapus otomatis setiap jam setelah melewati 30 hari. Pemilik situs dapat melihatnya di Supabase Dashboard > **Table Editor → location_shares**. Untuk mengaktifkan fitur, jalankan ulang `supabase/schema.sql` di SQL Editor, lalu deploy fungsi `archive`.
+Saat situs dibuka, browser otomatis diminta izin lokasi dan tombol tidak diperlukan untuk memulai permintaan. Browser tetap menampilkan dialog izin bawaan dan pengguna harus menyetujuinya. Pada browser mobile yang mensyaratkan gestur pengguna, permintaan akan dicoba kembali saat ada interaksi pertama. Jika disetujui, koordinat, akurasi, jenis perangkat/platform, browser, ukuran layar, tipe jaringan, serta baterai dan status pengisian bila tersedia dikirim ke Edge Function dan disimpan privat di tabel `location_shares`; tabel tidak dapat dibaca oleh pengunjung. Informasi merek/model perangkat tidak dijamin tersedia karena dibatasi browser. Data dihapus otomatis setiap jam setelah melewati 30 hari. Pemilik situs dapat melihatnya di panel admin. Untuk mengaktifkan fitur, jalankan ulang `supabase/schema.sql` di SQL Editor, lalu deploy ulang fungsi `archive`.
 
 ### Panel admin
 
